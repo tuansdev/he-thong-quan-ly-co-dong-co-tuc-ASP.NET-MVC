@@ -1,0 +1,152 @@
+﻿@model IEnumerable<ShareholderManagement.Models.Shareholder>
+
+@{
+    ViewData["Title"] = "Danh sách Cổ đông";
+}
+
+<!-- Thêm Tailwind CSS và Font Awesome từ CDN -->
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<div class="min-h-screen bg-cover bg-center bg-no-repeat relative" style="background-image: url('/images/background.jpg');">
+ 
+    <!-- Nội dung chính -->
+    <div class="container mx-auto px-4 py-8 relative z-10">
+        <!-- Tiêu đề và nút thêm mới -->
+        <div class="flex justify-between items-center mb-8">
+            <h2 class="text-2xl font-bold text-white flex items-center">
+                <i class="fas fa-users mr-3"></i> Danh sách Cổ đông
+            </h2>
+            <a asp-action="Create" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors flex items-center">
+                <i class="fas fa-plus mr-2"></i> Thêm cổ đông
+            </a>
+        </div>
+
+        <!-- Form tìm kiếm -->
+        <div class="bg-white bg-opacity-95 rounded-xl shadow-lg p-6 mb-6">
+            <form method="get" class="flex flex-col sm:flex-row gap-4">
+                <div class="flex-1">
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3">
+                            <i class="fas fa-search text-gray-400"></i>
+                        </span>
+                        <input type="text" name="searchTerm" value="@ViewBag.SearchTerm" class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Tìm theo tên, CMND/CCCD, email...">
+                    </div>
+                </div>
+                <div class="flex space-x-2">
+                    <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">Tìm kiếm</button>
+                    <a href="@Url.Action("Index")" class="bg-gray-500 text-white px-4 py-2 rounded-lg hover:bg-gray-600 transition-colors">Xóa bộ lọc</a>
+                </div>
+            </form>
+        </div>
+
+        <!-- Bảng danh sách -->
+        <div class="bg-white bg-opacity-95 rounded-xl shadow-lg p-6">
+            @if (Model.Any())
+            {
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead class="bg-gray-800 text-white">
+                            <tr>
+                                <th class="p-4">Họ tên</th>
+                                <th class="p-4">CMND/CCCD</th>
+                                <th class="p-4">Liên hệ</th>
+                                <th class="p-4">Số cổ phần</th>
+                                <th class="p-4">Tài khoản NH</th>
+                                <th class="p-4">Ngày tạo</th>
+                                <th class="p-4 text-center">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr class="hover:bg-gray-100 transition-colors">
+                                    <td class="p-4 font-semibold">@Html.DisplayFor(modelItem => item.FullName)</td>
+                                    <td class="p-4">@Html.DisplayFor(modelItem => item.IdentityNumber)</td>
+                                    <td class="p-4">
+                                        @if (!string.IsNullOrEmpty(item.Email))
+                                        {
+                                            <div class="flex items-center"><i class="fas fa-envelope mr-2 text-gray-500"></i>@item.Email</div>
+                                        }
+                                        @if (!string.IsNullOrEmpty(item.Phone))
+                                        {
+                                            <div class="flex items-center"><i class="fas fa-phone mr-2 text-gray-500"></i>@item.Phone</div>
+                                        }
+                                    </td>
+                                    <td class="p-4">
+                                        <span class="inline-block px-3 py-1 bg-blue-200 text-blue-800 rounded-full text-sm">@item.TotalShares.ToString("N0")</span>
+                                    </td>
+                                    <td class="p-4">@Html.DisplayFor(modelItem => item.BankAccount)</td>
+                                    <td class="p-4">@item.CreatedAt.ToString("dd/MM/yyyy")</td>
+                                    <td class="p-4 text-center">
+                                        <div class="flex justify-center space-x-2">
+                                            <a asp-action="Details" asp-route-id="@item.Id" class="bg-blue-500 text-white px-3 py-1 rounded-lg hover:bg-blue-600 transition-colors" title="Xem chi tiết">
+                                                <i class="fas fa-eye"></i>
+                                            </a>
+                                            <a asp-action="Edit" asp-route-id="@item.Id" class="bg-yellow-500 text-white px-3 py-1 rounded-lg hover:bg-yellow-600 transition-colors" title="Sửa">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <a asp-action="Delete" asp-route-id="@item.Id" class="bg-red-500 text-white px-3 py-1 rounded-lg hover:bg-red-600 transition-colors" title="Xóa" onclick="return confirm('Bạn có chắc chắn muốn xóa cổ đông này?');">
+                                                <i class="fas fa-trash"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Phân trang -->
+                @if (ViewBag.TotalPages > 1)
+                {
+                    <nav aria-label="Phân trang" class="mt-6">
+                        <ul class="flex justify-center space-x-2">
+                            @if (ViewBag.HasPrevious)
+                            {
+                                <li>
+                                    <a class="px-4 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300 transition-colors" href="?page=@(ViewBag.CurrentPage - 1)&searchTerm=@ViewBag.SearchTerm">Trước</a>
+                                </li>
+                            }
+                            @for (int i = Math.Max(1, ViewBag.CurrentPage - 2); i <= Math.Min(ViewBag.TotalPages, ViewBag.CurrentPage + 2); i++)
+                            {
+                                <li>
+                                    <a class="px-4 py-2 rounded-lg @(i == ViewBag.CurrentPage ? "bg-blue-600 text-white" : "bg-gray-200 text-gray-800 hover:bg-gray-300") transition-colors" href="?page=@i&searchTerm=@ViewBag.SearchTerm">@i</a>
+                                </li>
+                            }
+                            @if (ViewBag.HasNext)
+                            {
+                                <li>
+                                    <a class="px-4 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300 transition-colors" href="?page=@(ViewBag.CurrentPage + 1)&searchTerm=@ViewBag.SearchTerm">Sau</a>
+                                </li>
+                            }
+                        </ul>
+                    </nav>
+                }
+            }
+            else
+            {
+                <div class="text-center py-8">
+                    <i class="fas fa-users fa-3x text-gray-400 mb-4"></i>
+                    <p class="text-gray-600 mb-4">Chưa có cổ đông nào trong hệ thống.</p>
+                    <a asp-action="Create" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors inline-flex items-center">
+                        <i class="fas fa-plus mr-2"></i> Thêm cổ đông đầu tiên
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            // Tooltip cho các nút
+            $('[title]').tooltip({
+                placement: 'top'
+            });
+        });
+    </script>
+}

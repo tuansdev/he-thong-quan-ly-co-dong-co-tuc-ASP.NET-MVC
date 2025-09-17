@@ -1,0 +1,254 @@
+﻿@using ShareholderManagement.Models
+@model ShareholderManagement.Models.Dividend
+
+@{
+    ViewData["Title"] = "Tạo đợt cổ tức mới";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <i class="fas fa-plus-circle"></i>
+                        Tạo đợt cổ tức mới
+                    </h3>
+                </div>
+
+                <form asp-action="Create" method="post">
+                    <div class="card-body">
+                        <div class="row">
+                            <!-- Form nhập thông tin -->
+                            <div class="col-md-8">
+                                <div class="form-row">
+                                    <div class="form-group col-md-6">
+                                        <label asp-for="DeclarationDate" class="control-label"></label>
+                                        <input asp-for="DeclarationDate" class="form-control" type="date" />
+                                        <span asp-validation-for="DeclarationDate" class="text-danger"></span>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <label asp-for="RecordDate" class="control-label"></label>
+                                        <input asp-for="RecordDate" class="form-control" type="date" id="RecordDate" />
+                                        <span asp-validation-for="RecordDate" class="text-danger"></span>
+                                        <small class="form-text text-muted">
+                                            Ngày chốt quyền để xác định cổ đông được nhận cổ tức
+                                        </small>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group col-md-6">
+                                        <label asp-for="DividendPerShare" class="control-label"></label>
+                                        <div class="input-group">
+                                            <input asp-for="DividendPerShare" class="form-control" type="number"
+                                                   step="100" min="1" id="DividendPerShare" placeholder="1000" />
+                                            <div class="input-group-append">
+                                                <span class="input-group-text">VNĐ</span>
+                                            </div>
+                                        </div>
+                                        <span asp-validation-for="DividendPerShare" class="text-danger"></span>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <label asp-for="Type" class="control-label"></label>
+                                        <select asp-for="Type" class="form-control" asp-items="Html.GetEnumSelectList<DividendType>()">
+                                            <option value="">-- Chọn hình thức --</option>
+                                        </select>
+                                        <span asp-validation-for="Type" class="text-danger"></span>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label asp-for="Note" class="control-label"></label>
+                                    <textarea asp-for="Note" class="form-control" rows="3"
+                                              placeholder="Ghi chú về đợt cổ tức này..."></textarea>
+                                    <span asp-validation-for="Note" class="text-danger"></span>
+                                </div>
+                            </div>
+
+                            <!-- Thông tin dự kiến -->
+                            <div class="col-md-4">
+                                <div class="card border-info" id="estimated-info-container">
+                                    <div class="card-header bg-info text-white">
+                                        <h5 class="card-title mb-0">
+                                            <i class="fas fa-calculator"></i>
+                                            Thông tin dự kiến
+                                        </h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="row text-center">
+                                            <div class="col-12 mb-3">
+                                                <div class="border-bottom pb-2">
+                                                    <h6 class="text-muted mb-1">Số cổ đông thụ hưởng</h6>
+                                                    <h4 class="estimated-info text-primary mb-0">
+                                                        <span id="estimated-shareholder-count">
+                                                            @(ViewBag.EstimatedShareholderCount?.ToString() ?? "0")
+                                                        </span>
+                                                        <small class="text-muted">người</small>
+                                                    </h4>
+                                                </div>
+                                            </div>
+                                            <div class="col-12">
+                                                <h6 class="text-muted mb-1">Tổng số tiền cổ tức</h6>
+                                                <h4 class="estimated-info text-success mb-0">
+                                                    <span id="estimated-total-amount">
+                                                        @(ViewBag.EstimatedTotalAmount != null
+                                                            ? string.Format("{0:N0} VNĐ", ViewBag.EstimatedTotalAmount)
+                                                            : "0 VNĐ")
+                                                    </span>
+                                                </h4>
+                                            </div>
+                                        </div>
+
+                                        <div class="alert alert-info mt-3 py-2" role="alert">
+                                            <small>
+                                                <i class="fas fa-info-circle"></i>
+                                                Thông tin này được tính dựa trên dữ liệu hiện tại và có thể thay đổi.
+                                            </small>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Hướng dẫn -->
+                                <div class="card border-secondary mt-3">
+                                    <div class="card-header bg-secondary text-white">
+                                        <h6 class="card-title mb-0">
+                                            <i class="fas fa-lightbulb"></i>
+                                            Hướng dẫn
+                                        </h6>
+                                    </div>
+                                    <div class="card-body p-3">
+                                        <ul class="list-unstyled mb-0 small">
+                                            <li class="mb-1">
+                                                <i class="fas fa-check text-success"></i>
+                                                Ngày chốt quyền phải sau ngày công bố
+                                            </li>
+                                            <li class="mb-1">
+                                                <i class="fas fa-check text-success"></i>
+                                                Chỉ cổ đông có cổ phần trước ngày chốt quyền mới được nhận cổ tức
+                                            </li>
+                                            <li class="mb-1">
+                                                <i class="fas fa-check text-success"></i>
+                                                Sau khi tạo, bạn có thể tính toán chi tiết cho từng cổ đông
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-footer">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save"></i>
+                                    Tạo đợt cổ tức
+                                </button>
+                                <a asp-action="Index" class="btn btn-secondary ml-2">
+                                    <i class="fas fa-arrow-left"></i>
+                                    Quay lại
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <!-- jQuery -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+
+    <!-- Custom dividend calculator script -->
+    <script>
+        $(document).ready(function () {
+            // Khởi tạo tính toán khi trang load
+            calculateEstimatedInfo();
+
+            // Lắng nghe sự kiện thay đổi ngày chốt quyền
+            $('#RecordDate').on('change', function () {
+                calculateEstimatedInfo();
+            });
+
+            // Lắng nghe sự kiện thay đổi cổ tức/cổ phần
+            $('#DividendPerShare').on('input keyup', function () {
+                // Debounce để tránh gọi API quá nhiều
+                clearTimeout(window.dividendCalculationTimeout);
+                window.dividendCalculationTimeout = setTimeout(function () {
+                    calculateEstimatedInfo();
+                }, 500);
+            });
+
+            function calculateEstimatedInfo() {
+                var recordDate = $('#RecordDate').val();
+                var dividendPerShare = $('#DividendPerShare').val();
+
+                // Kiểm tra dữ liệu đầu vào
+                if (!recordDate || !dividendPerShare || dividendPerShare <= 0) {
+                    updateEstimatedDisplay(0, 0);
+                    return;
+                }
+
+                // Hiển thị loading
+                showLoading(true);
+
+                // Gọi API để tính toán thông tin dự kiến
+                $.ajax({
+                    url: '@Url.Action("GetEstimatedInfo", "Dividends")',
+                    type: 'POST',
+                    data: {
+                        recordDate: recordDate,
+                        dividendPerShare: dividendPerShare,
+                        __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+                    },
+                    success: function (response) {
+                        if (response.success) {
+                            updateEstimatedDisplay(response.shareholderCount, response.totalAmount);
+                        } else {
+                            console.error('Lỗi khi tính toán:', response.message);
+                            updateEstimatedDisplay(0, 0);
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        console.error('Lỗi AJAX:', error);
+                        updateEstimatedDisplay(0, 0);
+                    },
+                    complete: function () {
+                        showLoading(false);
+                    }
+                });
+            }
+
+            function updateEstimatedDisplay(shareholderCount, totalAmount) {
+                // Cập nhật hiển thị số cổ đông dự kiến
+                $('#estimated-shareholder-count').text(shareholderCount.toLocaleString('vi-VN'));
+
+                // Cập nhật hiển thị tổng cổ tức dự kiến
+                $('#estimated-total-amount').text(totalAmount + ' VNĐ');
+
+                // Cập nhật màu sắc và style
+                if (shareholderCount > 0) {
+                    $('.estimated-info').removeClass('text-muted').addClass('text-success');
+                    $('#estimated-info-container').show();
+                } else {
+                    $('.estimated-info').removeClass('text-success').addClass('text-muted');
+                    $('#estimated-info-container').show();
+                }
+            }
+
+            function showLoading(show) {
+                if (show) {
+                    $('#estimated-shareholder-count').html('<i class="fas fa-spinner fa-spin"></i>');
+                    $('#estimated-total-amount').html('<i class="fas fa-spinner fa-spin"></i>');
+                }
+            }
+        });
+    </script>
+}

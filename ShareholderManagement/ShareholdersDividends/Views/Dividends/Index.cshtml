@@ -1,0 +1,202 @@
+﻿@model IEnumerable<ShareholderManagement.Models.Dividend>
+@using ShareholderManagement.Models
+@using ShareholderManagement.Models.ViewModels
+
+@{
+    ViewData["Title"] = "Quản lý cổ tức";
+}
+
+<!-- Thêm Tailwind CSS và Font Awesome từ CDN -->
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<div class="min-h-screen bg-cover bg-center bg-no-repeat relative" style="background-image: url('/images/background.jpg');">
+   
+    <!-- Nội dung chính -->
+    <div class="container mx-auto px-4 py-8 relative z-10">
+        <!-- Tiêu đề và nút tạo mới -->
+        <div class="flex justify-between items-center mb-8">
+            <h3 class="text-2xl font-bold text-white flex items-center">
+                <i class="fas fa-percentage mr-3"></i> Danh sách đợt cổ tức
+            </h3>
+            <a asp-action="Create" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors flex items-center">
+                <i class="fas fa-plus mr-2"></i> Tạo đợt cổ tức mới
+            </a>
+        </div>
+
+        <!-- Nội dung chính -->
+        <div class="bg-white bg-opacity-95 rounded-xl shadow-lg p-6">
+            @if (!Model.Any())
+            {
+                <div class="text-center py-8">
+                    <i class="fas fa-info-circle fa-3x text-blue-500 mb-4"></i>
+                    <h5 class="text-lg font-semibold text-gray-800">Chưa có đợt cổ tức nào</h5>
+                    <p class="text-gray-600 mb-4">Hãy tạo đợt cổ tức đầu tiên để bắt đầu quản lý việc chi trả cổ tức cho cổ đông.</p>
+                    <a asp-action="Create" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors inline-flex items-center">
+                        <i class="fas fa-plus mr-2"></i> Tạo đợt cổ tức mới
+                    </a>
+                </div>
+            }
+            else
+            {
+                <!-- Bảng danh sách cổ tức -->
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead class="bg-gray-800 text-white">
+                            <tr>
+                                <th class="p-4">Ngày công bố</th>
+                                <th class="p-4">Ngày chốt quyền</th>
+                                <th class="p-4">Cổ tức/CP</th>
+                                <th class="p-4">Hình thức</th>
+                                <th class="p-4">Số cổ đông</th>
+                                <th class="p-4">Tổng cổ tức</th>
+                                <th class="p-4">Trạng thái</th>
+                                <th class="p-4 text-center">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var dividend in Model)
+                            {
+                                <tr class="hover:bg-gray-100 transition-colors">
+                                    <td class="p-4 font-semibold">@dividend.DeclarationDate.ToString("dd/MM/yyyy")</td>
+                                    <td class="p-4">@dividend.RecordDate.ToString("dd/MM/yyyy")</td>
+                                    <td class="p-4 text-green-600 font-semibold">@string.Format("{0:N0} VNĐ", dividend.DividendPerShare)</td>
+                                    <td class="p-4">
+                                        @if (dividend.Type == DividendType.CASH)
+                                        {
+                                            <span class="inline-block px-3 py-1 bg-green-200 text-green-800 rounded-full text-sm">
+                                                <i class="fas fa-money-bill mr-1"></i> Tiền mặt
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="inline-block px-3 py-1 bg-blue-200 text-blue-800 rounded-full text-sm">
+                                                <i class="fas fa-chart-line mr-1"></i> Cổ phiếu
+                                            </span>
+                                        }
+                                    </td>
+                                    <td class="p-4">
+                                        @if (dividend.HasCalculatedPayments)
+                                        {
+                                            <span class="font-semibold text-blue-600">@dividend.ShareholderCount</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-gray-600">
+                                                ~@(ViewData[$"EstimatedShareholderCount_{dividend.Id}"])
+                                                <i class="fas fa-calculator text-blue-500 ml-1" title="Dự kiến"></i>
+                                            </span>
+                                        }
+                                    </td>
+                                    <td class="p-4">
+                                        @if (dividend.HasCalculatedPayments)
+                                        {
+                                            <span class="font-semibold text-green-600">@string.Format("{0:N0} VNĐ", dividend.TotalDividendAmount)</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-gray-600">
+                                                ~@string.Format("{0:N0} VNĐ", ViewData[$"EstimatedTotalAmount_{dividend.Id}"])
+                                                <i class="fas fa-calculator text-blue-500 ml-1" title="Dự kiến"></i>
+                                            </span>
+                                        }
+                                    </td>
+                                    <td class="p-4">
+                                        @switch (dividend.Status)
+                                        {
+                                            case DividendStatus.DRAFT:
+                                                <span class="inline-block px-3 py-1 bg-gray-200 text-gray-800 rounded-full text-sm">
+                                                    <i class="fas fa-edit mr-1"></i> Nháp
+                                                </span>
+                                                break;
+                                            case DividendStatus.PARTLY_PAID:
+                                                <span class="inline-block px-3 py-1 bg-yellow-200 text-yellow-800 rounded-full text-sm">
+                                                    <i class="fas fa-clock mr-1"></i> Một phần
+                                                </span>
+                                                break;
+                                            case DividendStatus.PAID:
+                                                <span class="inline-block px-3 py-1 bg-green-200 text-green-800 rounded-full text-sm">
+                                                    <i class="fas fa-check-circle mr-1"></i> Hoàn thành
+                                                </span>
+                                                break;
+                                        }
+                                    </td>
+                                    <td class="p-4 text-center">
+                                        <div class="flex justify-center space-x-2">
+                                            <a asp-action="Details" asp-route-id="@dividend.Id" class="bg-blue-500 text-white px-3 py-1 rounded-lg hover:bg-blue-600 transition-colors" title="Xem chi tiết">
+                                                <i class="fas fa-eye"></i>
+                                            </a>
+                                            @if (!dividend.HasCalculatedPayments)
+                                            {
+                                                <a asp-action="Calculate" asp-route-id="@dividend.Id" class="bg-blue-600 text-white px-3 py-1 rounded-lg hover:bg-blue-700 transition-colors" title="Tính toán cổ tức">
+                                                    <i class="fas fa-calculator"></i>
+                                                </a>
+                                            }
+                                            else
+                                            {
+                                                <a asp-action="Calculate" asp-route-id="@dividend.Id" class="bg-green-600 text-white px-3 py-1 rounded-lg hover:bg-green-700 transition-colors" title="Quản lý thanh toán">
+                                                    <i class="fas fa-money-check-alt"></i>
+                                                </a>
+                                                <form asp-action="RecalculateDividends" asp-controller="Dividends" method="post" class="inline-block">
+                                                    <input type="hidden" name="dividendId" value="@dividend.Id" />
+                                                    <button type="submit" class="bg-yellow-500 text-white px-3 py-1 rounded-lg hover:bg-yellow-600 transition-colors" title="Tính lại" onclick="return confirm('Tính toán lại sẽ xóa dữ liệu cũ. Bạn có chắc chắn?')">
+                                                        <i class="fas fa-redo"></i>
+                                                    </button>
+                                                </form>
+                                            }
+                                            <a asp-action="Edit" asp-route-id="@dividend.Id" class="bg-yellow-500 text-white px-3 py-1 rounded-lg hover:bg-yellow-600 transition-colors" title="Chỉnh sửa">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <a asp-action="Delete" asp-route-id="@dividend.Id" class="bg-red-500 text-white px-3 py-1 rounded-lg hover:bg-red-600 transition-colors" title="Xóa" onclick="return confirm('Bạn có chắc chắn muốn xóa đợt cổ tức này?');">
+                                                <i class="fas fa-trash"></i>
+                                            </a>
+                                            @if (dividend.HasCalculatedPayments)
+                                            {
+                                                <a asp-action="ExportPayments" asp-route-dividendId="@dividend.Id" class="bg-gray-500 text-white px-3 py-1 rounded-lg hover:bg-gray-600 transition-colors" title="Xuất Excel">
+                                                    <i class="fas fa-file-excel"></i>
+                                                </a>
+                                            }
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Thống kê tổng quan -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-8">
+                    <div class="bg-blue-100 rounded-xl shadow-lg p-4 text-center">
+                        <h5 class="text-lg font-semibold text-blue-600">@Model.Count()</h5>
+                        <p class="text-sm text-gray-600">Tổng số đợt</p>
+                    </div>
+                    <div class="bg-green-100 rounded-xl shadow-lg p-4 text-center">
+                        <h5 class="text-lg font-semibold text-green-600">@Model.Count(d => d.Status == DividendStatus.PAID)</h5>
+                        <p class="text-sm text-gray-600">Đã hoàn thành</p>
+                    </div>
+                    <div class="bg-yellow-100 rounded-xl shadow-lg p-4 text-center">
+                        <h5 class="text-lg font-semibold text-yellow-600">@Model.Count(d => d.Status == DividendStatus.PARTLY_PAID)</h5>
+                        <p class="text-sm text-gray-600">Đang xử lý</p>
+                    </div>
+                    <div class="bg-gray-100 rounded-xl shadow-lg p-4 text-center">
+                        <h5 class="text-lg font-semibold text-gray-600">@Model.Count(d => d.Status == DividendStatus.DRAFT)</h5>
+                        <p class="text-sm text-gray-600">Nháp</p>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            // Tooltip cho các nút
+            $('[title]').tooltip({
+                placement: 'top'
+            });
+        });
+    </script>
+}

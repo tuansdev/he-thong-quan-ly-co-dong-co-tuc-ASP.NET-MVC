@@ -1,0 +1,708 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\AppC\\ShareholderManagement\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|d:\\appc\\shareholdermanagement\\shareholdersdividends\\views\\transactions\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|solutionrelative:shareholdersdividends\\views\\transactions\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|d:\\appc\\shareholdermanagement\\shareholdersdividends\\views\\shareholders\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|solutionrelative:shareholdersdividends\\views\\shareholders\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|d:\\appc\\shareholdermanagement\\shareholdersdividends\\views\\shareholders\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|solutionrelative:shareholdersdividends\\views\\shareholders\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|d:\\appc\\shareholdermanagement\\shareholdersdividends\\views\\dividends\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|solutionrelative:shareholdersdividends\\views\\dividends\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|d:\\appc\\shareholdermanagement\\shareholdersdividends\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|solutionrelative:shareholdersdividends\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|d:\\appc\\shareholdermanagement\\shareholdersdividends\\views\\dividends\\calculate.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|solutionrelative:shareholdersdividends\\views\\dividends\\calculate.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|d:\\appc\\shareholdermanagement\\shareholdersdividends\\controllers\\dividendscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|solutionrelative:shareholdersdividends\\controllers\\dividendscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|d:\\appc\\shareholdermanagement\\shareholdersdividends\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|solutionrelative:shareholdersdividends\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|d:\\appc\\shareholdermanagement\\shareholdersdividends\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|solutionrelative:shareholdersdividends\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|d:\\appc\\shareholdermanagement\\shareholdersdividends\\controllers\\transactionscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|solutionrelative:shareholdersdividends\\controllers\\transactionscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|d:\\appc\\shareholdermanagement\\shareholdersdividends\\controllers\\shareholderscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|solutionrelative:shareholdersdividends\\controllers\\shareholderscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|d:\\appc\\shareholdermanagement\\shareholdersdividends\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|solutionrelative:shareholdersdividends\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Migrations\\20250916040614_Init.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:ShareholdersDividends\\Migrations\\20250916040614_Init.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|d:\\appc\\shareholdermanagement\\shareholdersdividends\\models\\dividendpayment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|solutionrelative:shareholdersdividends\\models\\dividendpayment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|d:\\appc\\shareholdermanagement\\shareholdersdividends\\models\\transactiontype.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|solutionrelative:shareholdersdividends\\models\\transactiontype.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|d:\\appc\\shareholdermanagement\\shareholdersdividends\\models\\shareholding.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|solutionrelative:shareholdersdividends\\models\\shareholding.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|d:\\appc\\shareholdermanagement\\shareholdersdividends\\models\\shareholder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|solutionrelative:shareholdersdividends\\models\\shareholder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|d:\\appc\\shareholdermanagement\\shareholdersdividends\\models\\dividend.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|solutionrelative:shareholdersdividends\\models\\dividend.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|d:\\appc\\shareholdermanagement\\shareholdersdividends\\views\\dividends\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|solutionrelative:shareholdersdividends\\views\\dividends\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Migrations\\20250916033026_Update.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:ShareholdersDividends\\Migrations\\20250916033026_Update.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|d:\\appc\\shareholdermanagement\\shareholdersdividends\\data\\shareholderdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|solutionrelative:shareholdersdividends\\data\\shareholderdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|d:\\appc\\shareholdermanagement\\shareholdersdividends\\models\\errorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|solutionrelative:shareholdersdividends\\models\\errorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|d:\\appc\\shareholdermanagement\\shareholdersdividends\\models\\viewmodels\\dashboardviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|solutionrelative:shareholdersdividends\\models\\viewmodels\\dashboardviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|d:\\appc\\shareholdermanagement\\shareholdersdividends\\views\\dividends\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|solutionrelative:shareholdersdividends\\views\\dividends\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|d:\\appc\\shareholdermanagement\\shareholdersdividends\\views\\shareholders\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|solutionrelative:shareholdersdividends\\views\\shareholders\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|d:\\appc\\shareholdermanagement\\shareholdersdividends\\views\\dividends\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|solutionrelative:shareholdersdividends\\views\\dividends\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|d:\\appc\\shareholdermanagement\\shareholdersdividends\\views\\dividends\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|solutionrelative:shareholdersdividends\\views\\dividends\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|d:\\appc\\shareholdermanagement\\shareholdersdividends\\views\\transactions\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|solutionrelative:shareholdersdividends\\views\\transactions\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|d:\\appc\\shareholdermanagement\\shareholdersdividends\\views\\transactions\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|solutionrelative:shareholdersdividends\\views\\transactions\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|d:\\appc\\shareholdermanagement\\shareholdersdividends\\views\\transactions\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|solutionrelative:shareholdersdividends\\views\\transactions\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|d:\\appc\\shareholdermanagement\\shareholdersdividends\\views\\transactions\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|solutionrelative:shareholdersdividends\\views\\transactions\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|d:\\appc\\shareholdermanagement\\shareholdersdividends\\views\\shareholders\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|solutionrelative:shareholdersdividends\\views\\shareholders\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|d:\\appc\\shareholdermanagement\\shareholdersdividends\\views\\shareholders\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|solutionrelative:shareholdersdividends\\views\\shareholders\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|d:\\appc\\shareholdermanagement\\shareholdersdividends\\views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|solutionrelative:shareholdersdividends\\views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|d:\\appc\\shareholdermanagement\\shareholdersdividends\\migrations\\20250915075218_initialcreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|solutionrelative:shareholdersdividends\\migrations\\20250915075218_initialcreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|d:\\appc\\shareholdermanagement\\shareholdersdividends\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{1B60CB7A-FA47-4919-80E1-6CBD575523B1}|ShareholdersDividends\\ShareholderManagement.csproj|solutionrelative:shareholdersdividends\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 20,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c64b9c2-e352-428e-a56d-0ace190b99a6}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:130:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{6d52cee1-a15c-42fd-8d30-faacc8d1dd02}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{75188d03-9892-4ae2-abf1-207126247ce5}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{0ad07096-bba9-4900-a651-0598d26f6d24}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{e506b91c-c606-466a-90a9-123d1d1e12b3}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{b1e99781-ab81-11d0-b683-00aa00a3ee26}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:129:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1:0:{e8b06f52-6d01-11d2-aa7d-00c04f990343}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:2146146375:0:{83107a3e-496a-485e-b455-16ddb978e55e}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{004be353-6879-467c-9d1e-9ac23cdf6d49}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "ShareholdersDividends\\Views\\Home\\Index.cshtml",
+              "ToolTip": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "ShareholdersDividends\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-15T09:09:04.356Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Calculate.cshtml",
+              "DocumentMoniker": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Views\\Dividends\\Calculate.cshtml",
+              "RelativeDocumentMoniker": "ShareholdersDividends\\Views\\Dividends\\Calculate.cshtml",
+              "ToolTip": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Views\\Dividends\\Calculate.cshtml",
+              "RelativeToolTip": "ShareholdersDividends\\Views\\Dividends\\Calculate.cshtml",
+              "ViewState": "AgIAACoAAAAAAAAAAAAAABEAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-15T09:00:45.336Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Views\\Dividends\\Index.cshtml",
+              "RelativeDocumentMoniker": "ShareholdersDividends\\Views\\Dividends\\Index.cshtml",
+              "ToolTip": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Views\\Dividends\\Index.cshtml",
+              "RelativeToolTip": "ShareholdersDividends\\Views\\Dividends\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-15T08:59:54.724Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Views\\Transactions\\Index.cshtml",
+              "RelativeDocumentMoniker": "ShareholdersDividends\\Views\\Transactions\\Index.cshtml",
+              "ToolTip": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Views\\Transactions\\Index.cshtml",
+              "RelativeToolTip": "ShareholdersDividends\\Views\\Transactions\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-15T10:20:14.14Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Views\\Shareholders\\Create.cshtml",
+              "RelativeDocumentMoniker": "ShareholdersDividends\\Views\\Shareholders\\Create.cshtml",
+              "ToolTip": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Views\\Shareholders\\Create.cshtml",
+              "RelativeToolTip": "ShareholdersDividends\\Views\\Shareholders\\Create.cshtml",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAABMAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-15T08:57:21.18Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Views\\Shareholders\\Index.cshtml",
+              "RelativeDocumentMoniker": "ShareholdersDividends\\Views\\Shareholders\\Index.cshtml",
+              "ToolTip": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Views\\Shareholders\\Index.cshtml",
+              "RelativeToolTip": "ShareholdersDividends\\Views\\Shareholders\\Index.cshtml",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-15T08:56:40.485Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "DividendsController.cs",
+              "DocumentMoniker": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Controllers\\DividendsController.cs",
+              "RelativeDocumentMoniker": "ShareholdersDividends\\Controllers\\DividendsController.cs",
+              "ToolTip": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Controllers\\DividendsController.cs",
+              "RelativeToolTip": "ShareholdersDividends\\Controllers\\DividendsController.cs",
+              "ViewState": "AgIAAPACAAAAAAAAAAAQwBQDAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-15T08:21:21.433Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "ShareholdersDividends\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "ShareholdersDividends\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAowBcAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-15T08:55:54.232Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Program.cs",
+              "RelativeDocumentMoniker": "ShareholdersDividends\\Program.cs",
+              "ToolTip": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Program.cs",
+              "RelativeToolTip": "ShareholdersDividends\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACQAAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-15T07:34:29.103Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "TransactionsController.cs",
+              "DocumentMoniker": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Controllers\\TransactionsController.cs",
+              "RelativeDocumentMoniker": "ShareholdersDividends\\Controllers\\TransactionsController.cs",
+              "ToolTip": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Controllers\\TransactionsController.cs",
+              "RelativeToolTip": "ShareholdersDividends\\Controllers\\TransactionsController.cs",
+              "ViewState": "AgIAAGsBAAAAAAAAAAAAAI0BAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-15T08:30:50.568Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "ShareholdersController.cs",
+              "DocumentMoniker": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Controllers\\ShareholdersController.cs",
+              "RelativeDocumentMoniker": "ShareholdersDividends\\Controllers\\ShareholdersController.cs",
+              "ToolTip": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Controllers\\ShareholdersController.cs",
+              "RelativeToolTip": "ShareholdersDividends\\Controllers\\ShareholdersController.cs",
+              "ViewState": "AgIAAOAAAAAAAAAAAAAAAAIBAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-15T08:10:41.812Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "ShareholdersDividends\\Controllers\\HomeController.cs",
+              "ToolTip": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "ShareholdersDividends\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAIYAAAAAAAAAAAAuwKgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-15T09:14:13.135Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "20250916040614_Init.cs",
+              "DocumentMoniker": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Migrations\\20250916040614_Init.cs",
+              "RelativeDocumentMoniker": "ShareholdersDividends\\Migrations\\20250916040614_Init.cs",
+              "ToolTip": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Migrations\\20250916040614_Init.cs",
+              "RelativeToolTip": "ShareholdersDividends\\Migrations\\20250916040614_Init.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-16T04:06:14.622Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "DividendPayment.cs",
+              "DocumentMoniker": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Models\\DividendPayment.cs",
+              "RelativeDocumentMoniker": "ShareholdersDividends\\Models\\DividendPayment.cs",
+              "ToolTip": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Models\\DividendPayment.cs",
+              "RelativeToolTip": "ShareholdersDividends\\Models\\DividendPayment.cs",
+              "ViewState": "AgIAAB0AAAAAAAAAAAAuwCwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-15T07:42:38.185Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "TransactionType.cs",
+              "DocumentMoniker": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Models\\TransactionType.cs",
+              "RelativeDocumentMoniker": "ShareholdersDividends\\Models\\TransactionType.cs",
+              "ToolTip": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Models\\TransactionType.cs",
+              "RelativeToolTip": "ShareholdersDividends\\Models\\TransactionType.cs",
+              "ViewState": "AgIAABIAAAAAAAAAAAA6wC4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-15T07:41:08.944Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Shareholding.cs",
+              "DocumentMoniker": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Models\\Shareholding.cs",
+              "RelativeDocumentMoniker": "ShareholdersDividends\\Models\\Shareholding.cs",
+              "ToolTip": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Models\\Shareholding.cs",
+              "RelativeToolTip": "ShareholdersDividends\\Models\\Shareholding.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAmwB4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-15T07:40:09.523Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Shareholder.cs",
+              "DocumentMoniker": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Models\\Shareholder.cs",
+              "RelativeDocumentMoniker": "ShareholdersDividends\\Models\\Shareholder.cs",
+              "ToolTip": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Models\\Shareholder.cs",
+              "RelativeToolTip": "ShareholdersDividends\\Models\\Shareholder.cs",
+              "ViewState": "AgIAABoAAAAAAAAAAAAcwDQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-15T07:39:34.602Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "Dividend.cs",
+              "DocumentMoniker": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Models\\Dividend.cs",
+              "RelativeDocumentMoniker": "ShareholdersDividends\\Models\\Dividend.cs",
+              "ToolTip": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Models\\Dividend.cs",
+              "RelativeToolTip": "ShareholdersDividends\\Models\\Dividend.cs",
+              "ViewState": "AgIAAEAAAAAAAAAAAAAmwFwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-15T07:41:50.296Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Views\\Dividends\\Create.cshtml",
+              "RelativeDocumentMoniker": "ShareholdersDividends\\Views\\Dividends\\Create.cshtml",
+              "ToolTip": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Views\\Dividends\\Create.cshtml",
+              "RelativeToolTip": "ShareholdersDividends\\Views\\Dividends\\Create.cshtml",
+              "ViewState": "AgIAAKgAAAAAAAAAAAAAABcAAAA2AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-15T09:00:14.996Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "20250916033026_Update.cs",
+              "DocumentMoniker": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Migrations\\20250916033026_Update.cs",
+              "RelativeDocumentMoniker": "ShareholdersDividends\\Migrations\\20250916033026_Update.cs",
+              "ToolTip": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Migrations\\20250916033026_Update.cs",
+              "RelativeToolTip": "ShareholdersDividends\\Migrations\\20250916033026_Update.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-16T03:30:27.058Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "ShareholderDbContext.cs",
+              "DocumentMoniker": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Data\\ShareholderDbContext.cs",
+              "RelativeDocumentMoniker": "ShareholdersDividends\\Data\\ShareholderDbContext.cs",
+              "ToolTip": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Data\\ShareholderDbContext.cs",
+              "RelativeToolTip": "ShareholdersDividends\\Data\\ShareholderDbContext.cs",
+              "ViewState": "AgIAAEsAAAAAAAAAAAAwwHEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-15T07:44:00.188Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "ErrorViewModel.cs",
+              "DocumentMoniker": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Models\\ErrorViewModel.cs",
+              "RelativeDocumentMoniker": "ShareholdersDividends\\Models\\ErrorViewModel.cs",
+              "ToolTip": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Models\\ErrorViewModel.cs",
+              "RelativeToolTip": "ShareholdersDividends\\Models\\ErrorViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-15T07:43:23.26Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "DashboardViewModel.cs",
+              "DocumentMoniker": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Models\\ViewModels\\DashboardViewModel.cs",
+              "RelativeDocumentMoniker": "ShareholdersDividends\\Models\\ViewModels\\DashboardViewModel.cs",
+              "ToolTip": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Models\\ViewModels\\DashboardViewModel.cs",
+              "RelativeToolTip": "ShareholdersDividends\\Models\\ViewModels\\DashboardViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-15T09:16:28.987Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Views\\Dividends\\Edit.cshtml",
+              "RelativeDocumentMoniker": "ShareholdersDividends\\Views\\Dividends\\Edit.cshtml",
+              "ToolTip": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Views\\Dividends\\Edit.cshtml",
+              "RelativeToolTip": "ShareholdersDividends\\Views\\Dividends\\Edit.cshtml",
+              "ViewState": "AgIAADEAAAAAAAAAAAAAAEcAAAA8AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-15T12:54:59.459Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Views\\Shareholders\\Edit.cshtml",
+              "RelativeDocumentMoniker": "ShareholdersDividends\\Views\\Shareholders\\Edit.cshtml",
+              "ToolTip": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Views\\Shareholders\\Edit.cshtml",
+              "RelativeToolTip": "ShareholdersDividends\\Views\\Shareholders\\Edit.cshtml",
+              "ViewState": "AgIAADsAAAAAAAAAAAAAAFcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-15T11:06:50.219Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Views\\Dividends\\Delete.cshtml",
+              "RelativeDocumentMoniker": "ShareholdersDividends\\Views\\Dividends\\Delete.cshtml",
+              "ToolTip": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Views\\Dividends\\Delete.cshtml",
+              "RelativeToolTip": "ShareholdersDividends\\Views\\Dividends\\Delete.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFQAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-15T12:57:34.659Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Views\\Dividends\\Details.cshtml",
+              "RelativeDocumentMoniker": "ShareholdersDividends\\Views\\Dividends\\Details.cshtml",
+              "ToolTip": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Views\\Dividends\\Details.cshtml",
+              "RelativeToolTip": "ShareholdersDividends\\Views\\Dividends\\Details.cshtml",
+              "ViewState": "AgIAAEUAAAAAAAAAAAAAAFYAAABKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-15T09:01:12.326Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Views\\Transactions\\Delete.cshtml",
+              "RelativeDocumentMoniker": "ShareholdersDividends\\Views\\Transactions\\Delete.cshtml",
+              "ToolTip": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Views\\Transactions\\Delete.cshtml",
+              "RelativeToolTip": "ShareholdersDividends\\Views\\Transactions\\Delete.cshtml",
+              "ViewState": "AgIAAD0AAAAAAAAAAAAAAFkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-15T10:24:47.357Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Views\\Transactions\\Create.cshtml",
+              "RelativeDocumentMoniker": "ShareholdersDividends\\Views\\Transactions\\Create.cshtml",
+              "ToolTip": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Views\\Transactions\\Create.cshtml",
+              "RelativeToolTip": "ShareholdersDividends\\Views\\Transactions\\Create.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAABRAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-15T10:22:02.139Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Views\\Transactions\\Edit.cshtml",
+              "RelativeDocumentMoniker": "ShareholdersDividends\\Views\\Transactions\\Edit.cshtml",
+              "ToolTip": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Views\\Transactions\\Edit.cshtml",
+              "RelativeToolTip": "ShareholdersDividends\\Views\\Transactions\\Edit.cshtml",
+              "ViewState": "AgIAAEcAAAAAAAAAAAAAAG8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-15T10:24:26.176Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Views\\Transactions\\Details.cshtml",
+              "RelativeDocumentMoniker": "ShareholdersDividends\\Views\\Transactions\\Details.cshtml",
+              "ToolTip": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Views\\Transactions\\Details.cshtml",
+              "RelativeToolTip": "ShareholdersDividends\\Views\\Transactions\\Details.cshtml",
+              "ViewState": "AgIAABIAAAAAAAAAAAAAAC4AAABRAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-15T10:23:58.992Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Views\\Shareholders\\Delete.cshtml",
+              "RelativeDocumentMoniker": "ShareholdersDividends\\Views\\Shareholders\\Delete.cshtml",
+              "ToolTip": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Views\\Shareholders\\Delete.cshtml",
+              "RelativeToolTip": "ShareholdersDividends\\Views\\Shareholders\\Delete.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-15T11:34:58.044Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Views\\Shareholders\\Details.cshtml",
+              "RelativeDocumentMoniker": "ShareholdersDividends\\Views\\Shareholders\\Details.cshtml",
+              "ToolTip": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Views\\Shareholders\\Details.cshtml",
+              "RelativeToolTip": "ShareholdersDividends\\Views\\Shareholders\\Details.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAPQAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-15T08:57:45.782Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "_ViewImports.cshtml",
+              "DocumentMoniker": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Views\\_ViewImports.cshtml",
+              "RelativeDocumentMoniker": "ShareholdersDividends\\Views\\_ViewImports.cshtml",
+              "ToolTip": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Views\\_ViewImports.cshtml",
+              "RelativeToolTip": "ShareholdersDividends\\Views\\_ViewImports.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-15T10:15:11.657Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "20250915075218_InitialCreate.cs",
+              "DocumentMoniker": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Migrations\\20250915075218_InitialCreate.cs",
+              "RelativeDocumentMoniker": "ShareholdersDividends\\Migrations\\20250915075218_InitialCreate.cs",
+              "ToolTip": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\Migrations\\20250915075218_InitialCreate.cs",
+              "RelativeToolTip": "ShareholdersDividends\\Migrations\\20250915075218_InitialCreate.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-15T07:52:19.18Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\appsettings.json",
+              "RelativeDocumentMoniker": "ShareholdersDividends\\appsettings.json",
+              "ToolTip": "D:\\AppC\\ShareholderManagement\\ShareholdersDividends\\appsettings.json",
+              "RelativeToolTip": "ShareholdersDividends\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAABPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-09-15T07:34:27.467Z"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{e5c86464-96be-4d7c-9a8b-abcb3bbf5f92}"
+            }
+          ]
+        },
+        {
+          "DockedWidth": 931,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:4:0:{e8034f19-ab72-4f06-83fd-f6832b41aa63}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:3:0:{e8034f19-ab72-4f06-83fd-f6832b41aa63}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

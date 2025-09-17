@@ -1,0 +1,85 @@
+﻿@model ShareholderManagement.Models.Dividend
+
+@{
+    ViewData["Title"] = "Xóa đợt Cổ tức";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0"><i class="fas fa-trash-alt me-2"></i>Xóa đợt Cổ tức</h4>
+            </div>
+            <div class="card-body">
+                <!-- Notification Area -->
+                @if (TempData["SuccessMessage"] != null)
+                {
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        @TempData["SuccessMessage"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                }
+                @if (TempData["ErrorMessage"] != null)
+                {
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        @TempData["ErrorMessage"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                }
+
+                <div class="alert alert-warning" role="alert">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    Bạn có chắc chắn muốn xóa đợt cổ tức này? Hành động này không thể hoàn tác và sẽ xóa tất cả các khoản thanh toán liên quan.
+                </div>
+
+                <!-- Dividend Details -->
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <strong>Ngày công bố:</strong><br>
+                        <span class="text-primary">@Model.DeclarationDate.ToString("dd/MM/yyyy")</span>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong>Ngày chốt quyền:</strong><br>
+                        <span class="text-primary">@Model.RecordDate.ToString("dd/MM/yyyy")</span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <strong>Cổ tức/cổ phần:</strong><br>
+                        <span class="text-success">@Model.DividendPerShare.ToString("N0") VNĐ</span>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <strong>Hình thức:</strong><br>
+                        @if (Model.Type == ShareholderManagement.Models.DividendType.CASH)
+                        {
+                            <span class="badge bg-success">Tiền mặt</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-info">Cổ phiếu</span>
+                        }
+                    </div>
+                </div>
+                @if (!string.IsNullOrEmpty(Model.Note))
+                {
+                    <div class="mb-3">
+                        <strong>Ghi chú:</strong><br>
+                        <span>@Model.Note</span>
+                    </div>
+                }
+
+                <form asp-action="Delete" method="post">
+                    <input type="hidden" asp-for="Id" />
+                    <div class="d-flex justify-content-end">
+                        <a asp-action="Index" class="btn btn-secondary me-2">
+                            <i class="fas fa-arrow-left me-1"></i>Quay lại
+                        </a>
+                        <button type="submit" class="btn btn-danger" onclick="return confirm('Bạn có chắc chắn muốn xóa đợt cổ tức này?')">
+                            <i class="fas fa-trash-alt me-1"></i>Xóa
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

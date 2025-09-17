@@ -1,0 +1,311 @@
+﻿@model ShareholderManagement.Models.ViewModels.DashboardViewModel
+@using System.ComponentModel.DataAnnotations
+
+@{
+    ViewData["Title"] = "Dashboard";
+    string GetDisplayName(Enum enumValue) => enumValue.GetType().GetMember(enumValue.ToString()).First().GetCustomAttributes(false).OfType<DisplayAttribute>().FirstOrDefault()?.Name ?? enumValue.ToString();
+}
+
+<!-- Thêm Tailwind CSS và Font Awesome từ CDN -->
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<div class="min-h-screen bg-cover bg-center bg-no-repeat relative" style="background-image: url('/images/background.jpg');">
+    <!-- Lớp phủ mờ -->
+    <div class="absolute inset-0 bg-black/80  z-0"></div>
+
+    <!-- Nội dung chính -->
+    <div class="container mx-auto px-4 py-8 relative z-10">
+        <!-- Thông báo -->
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="bg-green-100 border-l-4 border-green-500 text-green-700 p-4 mb-6 rounded-lg shadow-md animate__animated animate__fadeIn">
+                @TempData["SuccessMessage"]
+                <button type="button" class="float-right text-green-700 hover:text-green-900" data-bs-dismiss="alert" aria-label="Close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        }
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 mb-6 rounded-lg shadow-md animate__animated animate__fadeIn">
+                @TempData["ErrorMessage"]
+                <button type="button" class="float-right text-red-700 hover:text-red-900" data-bs-dismiss="alert" aria-label="Close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        }
+
+        <!-- Tiêu đề -->
+        <div class="mb-8">
+            <h2 class="text-3xl font-bold text-white flex items-center">
+                <i class="fas fa-tachometer-alt mr-3"></i> Dashboard - Tổng quan
+            </h2>
+        </div>
+
+        <!-- Thống kê tổng quan -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <div class="bg-blue-600 text-white rounded-xl shadow-lg p-6 transform hover:scale-105 transition-transform duration-300">
+                <i class="fas fa-users fa-2x mb-3"></i>
+                <h3 class="text-2xl font-semibold">@Model.Stats.TotalShareholders</h3>
+                <p class="text-sm">Tổng cổ đông</p>
+            </div>
+            <div class="bg-teal-600 text-white rounded-xl shadow-lg p-6 transform hover:scale-105 transition-transform duration-300">
+                <i class="fas fa-chart-pie fa-2x mb-3"></i>
+                <h3 class="text-2xl font-semibold">@Model.Stats.TotalShares.ToString("N0")</h3>
+                <p class="text-sm">Tổng cổ phần</p>
+            </div>
+            <div class="bg-green-600 text-white rounded-xl shadow-lg p-6 transform hover:scale-105 transition-transform duration-300">
+                <i class="fas fa-money-bill-wave fa-2x mb-3"></i>
+                <h3 class="text-2xl font-semibold">@Model.Stats.TotalDividendThisYear.ToString("N0")</h3>
+                <p class="text-sm">Cổ tức năm nay (VNĐ)</p>
+            </div>
+            <div class="bg-yellow-600 text-white rounded-xl shadow-lg p-6 transform hover:scale-105 transition-transform duration-300">
+                <i class="fas fa-clock fa-2x mb-3"></i>
+                <h3 class="text-2xl font-semibold">@Model.Stats.PendingDividendPayments</h3>
+                <p class="text-sm">Cổ tức chờ thanh toán</p>
+            </div>
+        </div>
+
+        <!-- Biểu đồ -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+            <!-- Biểu đồ tỷ lệ sở hữu -->
+            <div class="bg-white bg-opacity-95 rounded-xl shadow-lg p-6">
+                <h5 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                    <i class="fas fa-chart-pie mr-2"></i> Tỷ lệ sở hữu cổ phần
+                </h5>
+                @if (Model.ShareOwnershipChart != null && Model.ShareOwnershipChart.Data.Any())
+                {
+                    <canvas id="ownershipChart" class="max-h-80 w-full"></canvas>
+                }
+                else
+                {
+                    <p class="text-center text-gray-500">Chưa có dữ liệu cổ phần.</p>
+                }
+            </div>
+
+            <!-- Biểu đồ xu hướng cổ tức -->
+            <div class="bg-white bg-opacity-95 rounded-xl shadow-lg p-6">
+                <h5 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                    <i class="fas fa-chart-line mr-2"></i> Xu hướng cổ tức
+                </h5>
+                @if (Model.DividendTrendChart != null && Model.DividendTrendChart.Data.Any())
+                {
+                    <canvas id="dividendChart" class="max-h-80 w-full"></canvas>
+                }
+                else
+                {
+                    <p class="text-center text-gray-500">Chưa có dữ liệu cổ tức.</p>
+                }
+            </div>
+        </div>
+
+        <!-- Danh sách -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Cổ tức gần đây -->
+            <div class="bg-white bg-opacity-95 rounded-xl shadow-lg p-6">
+                <h5 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                    <i class="fas fa-history mr-2"></i> Cổ tức gần đây
+                </h5>
+                @if (Model.RecentDividends != null && Model.RecentDividends.Any())
+                {
+                    <div class="space-y-4">
+                        @foreach (var dividend in Model.RecentDividends)
+                        {
+                            int starRating = (int)dividend.DividendPerShare switch
+                            {
+                                int perShare when perShare < 500 => 1,
+                                int perShare when perShare < 1000 => 2,
+                                int perShare when perShare < 2000 => 3,
+                                int perShare when perShare < 5000 => 4,
+                                _ => 5
+                            };
+                            <div class="flex justify-between items-center p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                                <div>
+                                    <h6 class="text-md font-medium">@dividend.RecordDate.ToString("dd/MM/yyyy")</h6>
+                                    <p class="text-sm text-gray-600">@dividend.DividendPerShare.ToString("N0") VNĐ/cổ phần</p>
+                                    <div class="flex space-x-1 mt-1">
+                                        @for (int i = 1; i <= 5; i++)
+                                        {
+                                            if (i <= starRating)
+                                            {
+                                                <i class="fas fa-star text-yellow-400"></i>
+                                            }
+                                            else
+                                            {
+                                                <i class="far fa-star text-gray-300"></i>
+                                            }
+                                        }
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <span class="inline-block px-3 py-1 text-sm font-semibold rounded-full @(dividend.Status == ShareholderManagement.Models.DividendStatus.PAID ? "bg-green-200 text-green-800" : "bg-yellow-200 text-yellow-800")">
+                                        @GetDisplayName(dividend.Status)
+                                    </span>
+                                    <p class="text-sm text-gray-600 mt-1">@dividend.TotalDividendAmount.ToString("N0") VNĐ</p>
+                                    @if (dividend.HasCalculatedPayments)
+                                    {
+                                        <form asp-action="RecalculateDividends" asp-controller="Dividends" method="post" class="inline-block mt-2">
+                                            <input type="hidden" name="dividendId" value="@dividend.Id" />
+                                            <button type="submit" class="bg-yellow-500 text-white px-3 py-1 rounded-lg text-sm hover:bg-yellow-600 transition-colors" onclick="return confirm('Tính toán lại sẽ xóa dữ liệu cũ. Bạn có chắc chắn?')">
+                                                <i class="fas fa-redo mr-1"></i> Tính lại
+                                            </button>
+                                        </form>
+                                    }
+                                </div>
+                            </div>
+                        }
+                    </div>
+                    <div class="text-center mt-4">
+                        <a href="@Url.Action("Index", "Dividends")" class="inline-block bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                            Xem tất cả <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                }
+                else
+                {
+                    <p class="text-center text-gray-500">Chưa có đợt cổ tức nào.</p>
+                }
+            </div>
+
+            <!-- Giao dịch gần đây -->
+            <div class="bg-white bg-opacity-95 rounded-xl shadow-lg p-6">
+                <h5 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                    <i class="fas fa-exchange-alt mr-2"></i> Giao dịch gần đây
+                </h5>
+                @if (Model.RecentTransactions != null && Model.RecentTransactions.Any())
+                {
+                    <div class="space-y-4">
+                        @foreach (var transaction in Model.RecentTransactions)
+                        {
+                            <div class="flex justify-between items-center p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                                <div>
+                                    <h6 class="text-md font-medium">@transaction.TransactionDate.ToString("dd/MM/yyyy")</h6>
+                                    <p class="text-sm text-gray-600">@transaction.DisplayText</p>
+                                    @if (!string.IsNullOrEmpty(transaction.Note))
+                                    {
+                                        <p class="text-sm text-gray-500 italic">@transaction.Note</p>
+                                    }
+                                </div>
+                                <div class="text-right">
+                                    <span class="inline-block px-3 py-1 text-sm font-semibold rounded-full @(transaction.Type == ShareholderManagement.Models.TransactionType.BUY ? "bg-green-200 text-green-800" : transaction.Type == ShareholderManagement.Models.TransactionType.SELL ? "bg-red-200 text-red-800" : "bg-blue-200 text-blue-800")">
+                                        @transaction.Quantity.ToString("N0")
+                                    </span>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                    <div class="text-center mt-4">
+                        <a href="@Url.Action("Index", "Transactions")" class="inline-block bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                            Xem tất cả <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                }
+                else
+                {
+                    <p class="text-center text-gray-500">Chưa có giao dịch nào.</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Truyền dữ liệu từ Razor sang JavaScript
+            const ownershipData = @Html.Raw(Json.Serialize(Model.ShareOwnershipChart?.Data ?? new List<decimal>()));
+            const ownershipLabels = @Html.Raw(Json.Serialize(Model.ShareOwnershipChart?.Labels ?? new List<string>()));
+            const ownershipColors = @Html.Raw(Json.Serialize(Model.ShareOwnershipChart?.BackgroundColors ?? new List<string>()));
+            const dividendData = @Html.Raw(Json.Serialize(Model.DividendTrendChart?.Data ?? new List<decimal>()));
+            const dividendLabels = @Html.Raw(Json.Serialize(Model.DividendTrendChart?.Labels ?? new List<string>()));
+
+            // Biểu đồ tỷ lệ sở hữu
+            const ownershipCanvas = document.getElementById('ownershipChart');
+            if (ownershipCanvas && ownershipData && ownershipData.length > 0) {
+                const ownershipCtx = ownershipCanvas.getContext('2d');
+                new Chart(ownershipCtx, {
+                    type: 'pie',
+                    data: {
+                        labels: ownershipLabels,
+                        datasets: [{
+                            data: ownershipData,
+                            backgroundColor: ownershipColors,
+                            borderColor: '#ffffff',
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            title: {
+                                display: true,
+                                text: "Tỷ lệ sở hữu cổ phần",
+                                font: { size: 16 }
+                            },
+                            legend: {
+                                position: 'bottom'
+                            }
+                        }
+                    }
+                });
+            } else {
+                console.log('No data for ownership chart or canvas not found:', {
+                    canvasExists: !!ownershipCanvas,
+                    dataLength: ownershipData ? ownershipData.length : 0
+                });
+            }
+
+            // Biểu đồ xu hướng cổ tức
+            const dividendCanvas = document.getElementById('dividendChart');
+            if (dividendCanvas && dividendData && dividendData.length > 0) {
+                const dividendCtx = dividendCanvas.getContext('2d');
+                new Chart(dividendCtx, {
+                    type: 'line',
+                    data: {
+                        labels: dividendLabels,
+                        datasets: [{
+                            label: 'Cổ tức (VNĐ)',
+                            data: dividendData,
+                            borderColor: '#2563eb',
+                            backgroundColor: 'rgba(37, 99, 235, 0.1)',
+                            fill: true,
+                            tension: 0.4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            title: {
+                                display: true,
+                                text: "Xu hướng cổ tức",
+                                font: { size: 16 }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    callback: function (value) {
+                                        return new Intl.NumberFormat('vi-VN').format(value);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            } else {
+                console.log('No data for dividend chart or canvas not found:', {
+                    canvasExists: !!dividendCanvas,
+                    dataLength: dividendData ? dividendData.length : 0
+                });
+            }
+        });
+    </script>
+}

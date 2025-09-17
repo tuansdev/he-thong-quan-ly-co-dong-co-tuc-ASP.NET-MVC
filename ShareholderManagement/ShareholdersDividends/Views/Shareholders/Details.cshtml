@@ -1,0 +1,245 @@
+﻿<!-- Views/Shareholders/Details.cshtml -->
+@model ShareholderManagement.Models.Shareholder
+
+@{
+    ViewData["Title"] = "Thông tin Cổ đông";
+}
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-user me-2"></i>Thông tin cá nhân</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-borderless">
+                    <tr>
+                        <td><strong>Họ tên:</strong></td>
+                        <td>@Html.DisplayFor(model => model.FullName)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CMND/CCCD:</strong></td>
+                        <td>@Html.DisplayFor(model => model.IdentityNumber)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Email:</strong></td>
+                        <td>@Html.DisplayFor(model => model.Email)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Điện thoại:</strong></td>
+                        <td>@Html.DisplayFor(model => model.Phone)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>TK Ngân hàng:</strong></td>
+                        <td>@Html.DisplayFor(model => model.BankAccount)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Địa chỉ:</strong></td>
+                        <td>@Html.DisplayFor(model => model.Address)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ngày tạo:</strong></td>
+                        <td>@Model.CreatedAt.ToString("dd/MM/yyyy")</td>
+                    </tr>
+                </table>
+
+                <div class="d-flex justify-content-between">
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+                        <i class="fas fa-edit me-1"></i>Sửa
+                    </a>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left me-1"></i>Quay lại
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Thống kê -->
+        <div class="card mt-3">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-chart-pie me-2"></i>Thống kê</h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-6">
+                        <div class="border-end">
+                            <h4 class="text-primary">@Model.TotalShares.ToString("N0")</h4>
+                            <small class="text-muted">Tổng cổ phần</small>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <h4 class="text-success">@ViewBag.TotalDividendReceived?.ToString("N0") VNĐ</h4>
+                        <small class="text-muted">Tổng cổ tức nhận</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <!-- Tab Navigation -->
+        <ul class="nav nav-tabs" id="myTab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="holdings-tab" data-bs-toggle="tab" data-bs-target="#holdings" type="button">
+                    <i class="fas fa-chart-bar me-1"></i>Cổ phần sở hữu
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="dividends-tab" data-bs-toggle="tab" data-bs-target="#dividends" type="button">
+                    <i class="fas fa-money-bill-wave me-1"></i>Lịch sử cổ tức
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="transactions-tab" data-bs-toggle="tab" data-bs-target="#transactions" type="button">
+                    <i class="fas fa-exchange-alt me-1"></i>Giao dịch
+                </button>
+            </li>
+        </ul>
+
+        <!-- Tab Content -->
+        <div class="tab-content mt-3" id="myTabContent">
+            <!-- Cổ phần sở hữu -->
+            <div class="tab-pane fade show active" id="holdings">
+                <div class="card">
+                    <div class="card-body">
+                        @if (Model.Shareholdings.Any())
+                        {
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Ngày mua</th>
+                                        <th>Số lượng</th>
+                                        <th>Ghi chú</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var holding in Model.Shareholdings.OrderBy(h => h.PurchaseDate))
+                                    {
+                                        <tr>
+                                            <td>@holding.PurchaseDate.ToString("dd/MM/yyyy")</td>
+                                            <td><span class="badge bg-info">@holding.Quantity.ToString("N0")</span></td>
+                                            <td>@holding.Note</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        }
+                        else
+                        {
+                            <p class="text-center text-muted py-3">Chưa có cổ phần nào.</p>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lịch sử cổ tức -->
+            <div class="tab-pane fade" id="dividends">
+                <div class="card">
+                    <div class="card-body">
+                        @if (Model.DividendPayments.Any())
+                        {
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Ngày chốt</th>
+                                        <th>Cổ phần</th>
+                                        <th>Số tiền</th>
+                                        <th>Trạng thái</th>
+                                        <th>Ngày thanh toán</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var payment in Model.DividendPayments.OrderByDescending(dp => dp.Dividend.RecordDate))
+                                    {
+                                        <tr>
+                                            <td>@payment.Dividend.RecordDate.ToString("dd/MM/yyyy")</td>
+                                            <td>@payment.SharesAtRecordDate.ToString("N0")</td>
+                                            <td>@payment.Amount.ToString("N0") VNĐ</td>
+                                            <td>
+                                                @if (payment.PaymentStatus == ShareholderManagement.Models.PaymentStatus.PAID)
+                                                {
+                                                    <span class="badge bg-success">Đã thanh toán</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-warning">Chưa thanh toán</span>
+                                                }
+                                            </td>
+                                            <td>@payment.PaymentDate?.ToString("dd/MM/yyyy")</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        }
+                        else
+                        {
+                            <p class="text-center text-muted py-3">Chưa có lịch sử cổ tức.</p>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <!-- Giao dịch -->
+            <div class="tab-pane fade" id="transactions">
+                <div class="card">
+                    <div class="card-body">
+                        @if (Model.FromTransactions.Any() || Model.ToTransactions.Any())
+                        {
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Ngày</th>
+                                        <th>Loại</th>
+                                        <th>Số lượng</th>
+                                        <th>Đối tác</th>
+                                        <th>Ghi chú</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @{
+                                        var allTransactions = Model.FromTransactions.Select(t => new { Transaction = t, Type = "OUT" })
+                                        .Concat(Model.ToTransactions.Select(t => new { Transaction = t, Type = "IN" }))
+                                        .OrderByDescending(t => t.Transaction.TransactionDate);
+                                    }
+
+                                    @foreach (var item in allTransactions)
+                                    {
+                                        <tr>
+                                            <td>@item.Transaction.TransactionDate.ToString("dd/MM/yyyy")</td>
+                                            <td>
+                                                @if (item.Type == "OUT")
+                                                {
+                                                    <span class="badge bg-danger">Bán/Chuyển</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-success">Mua/Nhận</span>
+                                                }
+                                            </td>
+                                            <td>@item.Transaction.Quantity.ToString("N0")</td>
+                                            <td>
+                                                @if (item.Type == "OUT")
+                                                {
+                                                    @(item.Transaction.ToShareholder?.FullName ?? "Bán ra ngoài")
+                                                }
+                                                else
+                                                {
+                                                    @(item.Transaction.FromShareholder?.FullName ?? "Mua từ ngoài")
+                                                }
+                                            </td>
+                                            <td>@item.Transaction.Note</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        }
+                        else
+                        {
+                            <p class="text-center text-muted py-3">Chưa có giao dịch nào.</p>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

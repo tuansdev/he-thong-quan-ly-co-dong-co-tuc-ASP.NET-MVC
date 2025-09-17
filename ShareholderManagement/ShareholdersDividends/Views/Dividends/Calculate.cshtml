@@ -1,0 +1,251 @@
+﻿<!-- Views/Dividends/Calculate.cshtml -->
+@model ShareholderManagement.Models.Dividend
+
+@{
+    ViewData["Title"] = "Tính toán cổ tức";
+    var totalPaid = ViewBag.TotalPaid as decimal? ?? 0m;
+    var totalUnpaid = ViewBag.TotalUnpaid as decimal? ?? 0m;
+    var paidCount = ViewBag.PaidCount as int? ?? 0;
+    var unpaidCount = ViewBag.UnpaidCount as int? ?? 0;
+}
+
+
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2><i class="fas fa-calculator me-2"></i>Tính toán Cổ tức</h2>
+            <div>
+                <form asp-action="RecalculateDividends" method="post" class="d-inline">
+                    <input type="hidden" name="dividendId" value="@Model.Id" />
+                    <button type="submit" class="btn btn-warning me-2" onclick="return confirm('Tính toán lại sẽ xóa dữ liệu cũ. Bạn có chắc chắn?')">
+                        <i class="fas fa-redo me-1"></i>Tính lại
+                    </button>
+                </form>
+                <a asp-action="ExportPayments" asp-route-dividendId="@Model.Id" class="btn btn-success">
+                    <i class="fas fa-download me-1"></i>Xuất CSV
+                </a>
+            </div>
+        </div>
+
+        <!-- Thông tin đợt cổ tức -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>Thông tin đợt cổ tức</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3">
+                        <strong>Ngày công bố:</strong><br>
+                        <span class="text-primary">@Model.DeclarationDate.ToString("dd/MM/yyyy")</span>
+                    </div>
+                    <div class="col-md-3">
+                        <strong>Ngày chốt quyền:</strong><br>
+                        <span class="text-primary">@Model.RecordDate.ToString("dd/MM/yyyy")</span>
+                    </div>
+                    <div class="col-md-3">
+                        <strong>Cổ tức/cổ phần:</strong><br>
+                        <span class="text-success">@Model.DividendPerShare.ToString("N0") VNĐ</span>
+                    </div>
+                    <div class="col-md-3">
+                        <strong>Hình thức:</strong><br>
+                        @if (Model.Type == ShareholderManagement.Models.DividendType.CASH)
+                        {
+                            <span class="badge bg-success">Tiền mặt</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-info">Cổ phiếu</span>
+                        }
+                    </div>
+                </div>
+
+                @if (!string.IsNullOrEmpty(Model.Note))
+                {
+                    <hr>
+                    <strong>Ghi chú:</strong> @Model.Note
+                }
+            </div>
+        </div>
+
+        <!-- Thống kê -->
+        @if (Model.DividendPayments.Any())
+        {
+         
+
+            <div class="row mb-4">
+                <div class="col-md-3">
+                    <div class="card bg-success text-white">
+                        <div class="card-body text-center">
+                            <h4>@totalPaid.ToString("N0")</h4>
+                            <small>VNĐ đã thanh toán (@paidCount cổ đông)</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card bg-warning text-white">
+                        <div class="card-body text-center">
+                            <h4>@totalUnpaid.ToString("N0")</h4>
+                            <small>VNĐ chưa thanh toán (@unpaidCount cổ đông)</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card bg-info text-white">
+                        <div class="card-body text-center">
+                            <h4>@((totalPaid + totalUnpaid).ToString("N0"))</h4>
+                            <small>VNĐ tổng cổ tức</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card bg-primary text-white">
+                        <div class="card-body text-center">
+                            <h4>@(paidCount + unpaidCount)</h4>
+                            <small>Tổng số cổ đông</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+
+        <!-- Danh sách thanh toán -->
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-list me-2"></i>Danh sách thanh toán cổ tức</h5>
+            </div>
+            <div class="card-body">
+                @if (Model.DividendPayments.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Cổ đông</th>
+                                    <th>CMND/CCCD</th>
+                                    <th>Tài khoản NH</th>
+                                    <th>Số cổ phần</th>
+                                    <th>Cổ tức</th>
+                                    <th>Trạng thái</th>
+                                    <th>Ngày thanh toán</th>
+                                    <th width="100">Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var payment in Model.DividendPayments.OrderBy(p => p.Shareholder.FullName))
+                                {
+                                    <tr id="payment-@payment.Id">
+                                        <td>
+                                            <strong>@payment.Shareholder.FullName</strong>
+                                        </td>
+                                        <td>@payment.Shareholder.IdentityNumber</td>
+                                        <td>@payment.Shareholder.BankAccount</td>
+                                        <td>
+                                            <span class="badge bg-info">@payment.SharesAtRecordDate.ToString("N0")</span>
+                                        </td>
+                                        <td>
+                                            <strong>@payment.Amount.ToString("N0") VNĐ</strong>
+                                        </td>
+                                        <td>
+                                            @if (payment.PaymentStatus == ShareholderManagement.Models.PaymentStatus.PAID)
+                                            {
+                                                <span class="badge bg-success">Đã thanh toán</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-warning">Chưa thanh toán</span>
+                                            }
+                                        </td>
+                                        <td>@payment.PaymentDate?.ToString("dd/MM/yyyy")</td>
+                                        <td>
+                                            @if (payment.PaymentStatus == ShareholderManagement.Models.PaymentStatus.UNPAID)
+                                            {
+                                                <button class="btn btn-sm btn-success" onclick="markAsPaid(@payment.Id)" title="Đánh dấu đã thanh toán">
+                                                    <i class="fas fa-check"></i>
+                                                </button>
+                                            }
+                                            else
+                                            {
+                                                <button class="btn btn-sm btn-warning" onclick="markAsUnpaid(@payment.Id)" title="Đánh dấu chưa thanh toán">
+                                                    <i class="fas fa-undo"></i>
+                                                </button>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center py-4">
+                        <i class="fas fa-calculator fa-3x text-muted mb-3"></i>
+                        <p class="text-muted">Chưa có dữ liệu tính toán cổ tức.</p>
+                        <p class="text-muted">Hệ thống sẽ tự động tính toán dựa trên số cổ phần tại ngày chốt quyền.</p>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="mt-3">
+            <a asp-action="Index" class="btn btn-secondary">
+                <i class="fas fa-arrow-left me-1"></i>Quay lại danh sách
+            </a>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function markAsPaid(paymentId) {
+            if (confirm('Xác nhận đã thanh toán cổ tức cho cổ đông này?')) {
+                $.ajax({
+                    url: '@Url.Action("MarkAsPaid")',
+                    type: 'POST',
+                    data: { paymentId: paymentId },
+                    headers: {
+                        'RequestVerificationToken': $('input[name="__RequestVerificationToken"]').val()
+                    }
+                })
+                    .done(function (response) {
+                        if (response.success) {
+                            location.reload();
+                        } else {
+                            alert(response.message);
+                        }
+                    })
+                    .fail(function (xhr, status, error) {
+                        alert('Có lỗi xảy ra. Vui lòng thử lại. Chi tiết: ' + xhr.responseText);
+                    });
+            }
+        }
+
+        function markAsUnpaid(paymentId) {
+            if (confirm('Xác nhận đánh dấu chưa thanh toán cho cổ đông này?')) {
+                $.ajax({
+                    url: '@Url.Action("MarkAsUnpaid")',
+                    type: 'POST',
+                    data: { paymentId: paymentId },
+                    headers: {
+                        'RequestVerificationToken': $('input[name="__RequestVerificationToken"]').val()
+                    }
+                })
+                    .done(function (response) {
+                        if (response.success) {
+                            location.reload();
+                        } else {
+                            alert(response.message);
+                        }
+                    })
+                    .fail(function (xhr, status, error) {
+                        alert('Có lỗi xảy ra. Vui lòng thử lại. Chi tiết: ' + xhr.responseText);
+                    });
+            }
+        }
+
+        // Auto refresh every 30 seconds for real-time updates
+        setTimeout(function () {
+            location.reload();
+        }, 30000);
+    </script>
+}
